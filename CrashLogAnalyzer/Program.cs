@@ -302,7 +302,10 @@ public class Program
                     .AddField("ArcDPS", "https://www.deltaconnected.com/arcdps/")
                     .AddField("Elite Insights", "https://discord.gg/T4kSbKJ5Sf")
                     .AddField("Raidcore", "https://discord.gg/raidcore")
-                    .AddField("Troubleshooting", "https://codimd.knox.moe/s/7i-MmOub5")
+                    .AddField("Troubleshooting", 
+                        "[ArcDPS Problem Solving (CodiMD)](https://codimd.knox.moe/s/7i-MmOub5)\n" +
+                        "[ArcDPS Troubleshooting](https://raidcore.gg/gw2/guides/tools/arcdps/troubleshooting)\n" +
+                        "[Nexus Troubleshooting](https://raidcore.gg/gw2/guides/tools/nexus/troubleshooting)")
                     .WithFooter(_embedFooterBuilder)
                     .WithTimestamp(DateTimeOffset.Now);
 
