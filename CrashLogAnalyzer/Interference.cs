@@ -36,12 +36,10 @@ public static class Interference
         "- Groupy",
         "- Citrix Workspace (v22+)",
         "- MyDesk Shield",
-        "- Nvidia's GeForce Overlay",
         "- ASUS GPU Tweak III",
         "- Afterburner",
         "- RivaTuner Statistics Server",
         "- Medal",
-        "- Overwolf",
-        "- Razer Cortex"
+        "- Overwolf"
     ]);
 }
