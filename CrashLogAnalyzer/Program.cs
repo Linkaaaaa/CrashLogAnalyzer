@@ -176,7 +176,7 @@ public class Program
                         AddEmbedNotEmptyField(embedBuilder,
                             "Imgui version mismatch",
                             "One or more extensions are using Imgui 1.80.0 instead of 1.92.7\n" +
-                            "Please check https://jscheah.me/arcdps-legacy-loader/ if your extensions have been ported and update them.");
+                            $"Please check {Urls.LegacyLoader.md} if your extensions have been ported and update them.");
                     }
 
                     foreach (string error in _log.Errors)
@@ -266,8 +266,10 @@ public class Program
                     .WithColor(_blue)
                     .WithTitle("ArcDPS Interference")
                     .AddField("The following software interfere with ArcDPS when loaded", $"{Software}")
-                    .AddField("The interference aren't present when loaded through Nexus", "https://discord.gg/raidcore")
-                    .AddField("Troubleshooting steps", "https://codimd.knox.moe/s/7i-MmOub5")
+                    .AddField("The interference aren't present when loaded through Nexus", 
+                        Urls.RaidcoreDiscord.md)
+                    .AddField("Troubleshooting steps", 
+                        Urls.KnoxArcDPSProblemSolving.md)
                     .AddField("Further help needed?", "Ask in #arc-dps-issues channel")
                     .WithFooter(_embedFooterBuilder)
                     .WithTimestamp(DateTimeOffset.Now);
@@ -298,14 +300,21 @@ public class Program
                     .WithColor(_blue)
                     .WithTitle("Crash Log Analyzer")
                     .WithDescription("This bot analyzes ArcDPS crash logs and provides a summary with inspection features.")
-                    .AddField("Source Code", "https://github.com/Linkaaaaa/CrashLogAnalyzer")
-                    .AddField("ArcDPS", "https://www.deltaconnected.com/arcdps/")
-                    .AddField("Elite Insights", "https://discord.gg/T4kSbKJ5Sf")
-                    .AddField("Raidcore", "https://discord.gg/raidcore")
+                    .AddField("Source Code", 
+                        Urls.CrashLogAnalyzerGitHub.md)
+                    .AddField("ArcDPS", 
+                        Urls.ArcDPSWebsite.md)
+                    .AddField("Elite Insights",
+                        Urls.EliteInsightsDiscord.md)
+                    .AddField("Nexus / Raidcore", 
+                        Urls.RaidcoreDiscord.md + "\n" +
+                        Urls.RaidcoreWebsite.md)
                     .AddField("Troubleshooting", 
-                        "[ArcDPS Problem Solving (CodiMD)](https://codimd.knox.moe/s/7i-MmOub5)\n" +
-                        "[ArcDPS Troubleshooting](https://raidcore.gg/gw2/guides/tools/arcdps/troubleshooting)\n" +
-                        "[Nexus Troubleshooting](https://raidcore.gg/gw2/guides/tools/nexus/troubleshooting)")
+                        Urls.KnoxArcDPSProblemSolving.md + "\n" +
+                        Urls.RaidcoreArcDPSTroubleshooting.md + "\n" +
+                        Urls.RaidcoreNexusTroubleshooting.md + "\n" +
+                        Urls.AddonSetupDebugger.md + "\n" +
+                        Urls.LegacyLoader.md)
                     .WithFooter(_embedFooterBuilder)
                     .WithTimestamp(DateTimeOffset.Now);
 
@@ -371,8 +380,7 @@ public class Program
                 await command.RespondAsync(sb.ToString(), ephemeral: true);
                 break;
             case "debugger":
-                const string url = "https://github.com/cheahjs/gw2-addon-setup-debug";
-                await command.RespondAsync($"Run this tool and send us the output: <{url}>");
+                await command.RespondAsync($"Run this tool and send us the output: {Urls.AddonSetupDebugger.md}");
                 break;
         }
     }
